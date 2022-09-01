@@ -71,6 +71,40 @@
 ## C.6. Menjalankan Semua Unit Test
 * Jika kita ingin menjalankan semua unit test dari top folder module nya, kita bisa gunakan perintah : **go test ./...**
 
+# D. Mengagalkan Unit Test
+* Menggunakan unit test menggunakan "panic" bukanlah hal yang bagus.
+* Go-Lang sendiri sudah menyediakan cara untuk menggagalkan unit test menggunakan testing.T .
+* Terdapat function Fail(), FailNow(), Error() dan Fatal() Jika kita ingin menggagalkan unit test.
+* Rekomendasi untuk memakai t.Error(args...) dan t.Fatal(args...).
 
+## D.1. t.Fail() dan t.FailNow()
+* Terdapat dua function untuk menggagalkan unit test,yaitu Fail() dan FailNow. Lantas apa bedanya?
+* Fail() akan menggagalkan unit test, namun tetap melanjutkan eksekusi unit test. Namun diakhir ketika selesai,
+  maka unit test tersebut dianggap gagal.
+* FailNow() akan menggagalkan unit test saaat ini juga, tanpa melanjutkan eksekusi unit test.
 
+## D.2. t.Error(args...) dan t.Fatal(args...) 
+* Selain Fail() dan FailNow(), ada juga Error() dan Fatal().
+* Error() function lebih seperti melakukan log(print) error, namun setelah melakukan log error, dia akan secara
+  otomatis memanggil function Fail(), sehingga mengakibatkan unit test dianggap gagal.
+* Namun karena hanya memanggil Fail(), artinya eksekusi unit test akan tetap berjalan sampai selesai.
+* Fatal() mirip dengan Error(), hanya saja, setelah melakukan log error, dia akan memanggil FailNow(), sehingga
+  mengakibatkan eksekusi unit test berhenti.
 
+# E. Assertion
+* Melakukan pengecekan  di unit test secara manual menggunakan if else sangatlah menyebalkan.
+* Apalagi jika result data yang harus di cek itu banyak.
+* Oleh karena itu, sangat disaranan untuk menggunakan Assertion untuk melakukan pengecekan
+* Sayangnya, Go-Lang tidak menyediakan package untuk assertion, sehingga kita butuh menambahkan library untuk melakukan
+  Assertion ini.
+
+## E.1 Testify 
+* Salah satu library assertion yang paling populer di Go-Lang adalah Testify.
+* Kita bisa menggunakan library ini untuk melakukan assertion terhadap result data di unit test.
+* https://github.com/stretchr/testify
+* Kita bisa menambahkannya di Go module kita : go get github.com/stretchr/testify
+
+## E.2. assert vs require
+* Testify menyediakan dua package untuk assertion, yaitu assert dan require
+* Saat kita menggunakan assert, jika pengecekan gagal, maka assert akan memanggil Fail(), artinya ekseskusi unit test akan tetap dilanjutkan
+* Sedangkan jika kita menggunakan require, jika pengecekan gagal, maka require akan memanggil FailNow(), artinya eksekusi unit test tidak akan dilanjutkan.
