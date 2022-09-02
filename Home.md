@@ -122,8 +122,18 @@
 * Fitur ini bernama Main, dimana digunakan untuk mengatur eksekusi unit tes, namun hal ini juga bisa kita gunakan untuk melakukan
   Before dan After di unit test.
 
-# G.1. testing.M 
+##  G.1. testing.M 
 * Untuk mengatur eksekusi unit test, kita cukup membuat sebuah function bernama TestMain dengan parameter testing.M
 * Jika terdapat function TestMain tersebut,maka secara otomatis Go-Lang akan mengeksekusi function ini tiap kali akan menjalankan unit test di sebuah package.
 * Dengan ini kita bisa mengatur Before dan After unit test seuai dengan kita mau.
 * Ingat, function TestMain itu dieksekusi hanya sekali per Go-Lang package, bukan per tiap function unit test.
+
+# H. Sub Test
+* Go-Lang mendukung fitur pembuatan function unit test di dalam function unit test.
+* Fitur ini memang sedikit aneh dan jarang sekali dimiliki di unit test di bahasa pemrograman yang lainnya.
+* Untuk membuat sub test, kita bisa menggunakan function Run()
+
+## H.1. Menjalankan Hanya Sub Test ==
+* Kita sudah tahu jika ingin menjalankan sebuah unit test function, kita bisa gunakan perintah : go test -v - run TestNamaFucntion
+* Jika kita ingin menjalankan hanya salah satu sub test, kita bisa gunakan perintah : go test -v -run TestNamaFunction/NamaSubTest
+* Atau untuk semua test semua sub test di semua function, kita bisa gunakan perintah : go test -run/NmaSubTest
