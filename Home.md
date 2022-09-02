@@ -1,4 +1,4 @@
-* * # Agenda
+# Agenda
 * Pengenalan Software Testing
 * testing Package
 * Unit Test
