@@ -1,4 +1,4 @@
-# Agenda
+* * # Agenda
 * Pengenalan Software Testing
 * testing Package
 * Unit Test
@@ -108,3 +108,22 @@
 * Testify menyediakan dua package untuk assertion, yaitu assert dan require
 * Saat kita menggunakan assert, jika pengecekan gagal, maka assert akan memanggil Fail(), artinya ekseskusi unit test akan tetap dilanjutkan
 * Sedangkan jika kita menggunakan require, jika pengecekan gagal, maka require akan memanggil FailNow(), artinya eksekusi unit test tidak akan dilanjutkan.
+
+# F. Skip Test
+* Kadang dalam keadaan tertentu, kita ingin membatalkan eksekusi unit test.
+* Di Go-Lang juga kita bisa membatalkan eksekusi unit test jika kita mau.
+* Untuk membatalkan unit test kita bisa menggunakan function Skip()
+
+# G. Before and After Test
+* Biasanya dalam unit test, kadang kita ingin melakukan sesuatu sebelum dan setelah sebuah unit test dieksekusi.
+* Jikalau kode yang kita lakukan sebelum dan setelah selalu sama antar unit test function, maka membuat manual di unit test
+* Function nya adalah hal yang membosankan dan terlalu banyak kode duplikat jadinya.
+* Untungnya di Go-Lang terdapat fitur yang bernama testing.M
+* Fitur ini bernama Main, dimana digunakan untuk mengatur eksekusi unit tes, namun hal ini juga bisa kita gunakan untuk melakukan
+  Before dan After di unit test.
+
+# G.1. testing.M 
+* Untuk mengatur eksekusi unit test, kita cukup membuat sebuah function bernama TestMain dengan parameter testing.M
+* Jika terdapat function TestMain tersebut,maka secara otomatis Go-Lang akan mengeksekusi function ini tiap kali akan menjalankan unit test di sebuah package.
+* Dengan ini kita bisa mengatur Before dan After unit test seuai dengan kita mau.
+* Ingat, function TestMain itu dieksekusi hanya sekali per Go-Lang package, bukan per tiap function unit test.
