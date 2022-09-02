@@ -133,7 +133,7 @@
 * Fitur ini memang sedikit aneh dan jarang sekali dimiliki di unit test di bahasa pemrograman yang lainnya.
 * Untuk membuat sub test, kita bisa menggunakan function Run()
 
-## H.1. Menjalankan Hanya Sub Test ==
+## H.1. Menjalankan Hanya Sub Test 
 * Kita sudah tahu jika ingin menjalankan sebuah unit test function, kita bisa gunakan perintah : go test -v - run TestNamaFucntion
 * Jika kita ingin menjalankan hanya salah satu sub test, kita bisa gunakan perintah : go test -v -run TestNamaFunction/NamaSubTest
 * Atau untuk semua test semua sub test di semua function, kita bisa gunakan perintah : go test -run/NmaSubTest
