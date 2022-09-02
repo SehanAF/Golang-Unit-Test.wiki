@@ -137,3 +137,30 @@
 * Kita sudah tahu jika ingin menjalankan sebuah unit test function, kita bisa gunakan perintah : go test -v - run TestNamaFucntion
 * Jika kita ingin menjalankan hanya salah satu sub test, kita bisa gunakan perintah : go test -v -run TestNamaFunction/NamaSubTest
 * Atau untuk semua test semua sub test di semua function, kita bisa gunakan perintah : go test -run/NmaSubTest
+
+# I. Table Test
+* Sebelumnya kita sudah belajar tentang sub test
+* Jika diperhatikan, sebenarnya dengan sub test, kita bisa membuat test secara dinamis
+* Dan fitur sub test ini,biasa digunakan oleh programmer Go-Lang untuk membuat test dengan konsep table test
+* Table test yaitu dimana kita menyediakan data berubah slice yang berisi parameter dan ekspektasi hasil dari unit test
+* Lalu slice tersebut kita iterasi menggunakan sub test.
+
+# J. Mock
+* Mock adalah objeck yang sudah kita program dengan ekspektasi tertentu sehingga ketika dipanggil, dia akan menghasilkan data yang
+  sudah kita program diawal.
+* Mock adalah salah satu teknik dalam unit testing,dimana kita bisa membuat mock objeckt dari suatu object yang memang sulit untuk testing.
+* Misal kita ingin membuat unit test, namun ternyata ada program kita yang harus memanggil API Call ke third party service. Hal unu sangat sulit untuk di test, karena unit testing kita harus selalu memanggil third party service, dan belum tentu response nya sesuai dengan apa yang kita mau.
+* Pada kasus seperti ini, cocok sekali untuk menggunakan mock object.
+
+# J.1. Testify Mock 
+* Untuk membuat mock object, tidak ada fitu bawaan Go-Lang, namun kita bisa menggunakan library testify yang sebelumnya kita gunakan untuk assertion.
+* Testify mendukung pembuatan mock object, sehingga cocok untuk kita gunakan ketika ingin membuat mock object.
+* Namun, perlu diperhatikan, jika desain kode program kita jelek, akan sulit untuk melakukan mocking, jadi pastikan kita melakukan pembuatan desain kode program kita dengan baik.
+* Mari kita buat contoh kasus di Package "entity, repository, dan service".
+
+# J.2. Aplikasi Query Ke Database 
+* Kita akan coba contoh kasus dengan membuat contoh aplikasi golang yang melakukan query ke database.
+* Dimana kita akan buat layer Service sebagai business logic, dan layer Repository sebagai jembatan ke database.
+* Agar kode kita mudah untuk di test, disarankan agar membuat kontrak berupa interface.
+
+
